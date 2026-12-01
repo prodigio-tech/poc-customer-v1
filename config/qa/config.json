@@ -6,7 +6,7 @@
   "target_url": "https://poc-customers-mock-qa-982194928152.southamerica-west1.run.app",
   "kvm": {
     "backend_url": "https://poc-customers-mock-qa-982194928152.southamerica-west1.run.app/poc-customers/v0",
-    "api_secret_ref": "vault:projects/poc/qa/secret"
+    "api_secret_ref": "API_SECRET"
   },
   "quota": { "count": 500, "interval": 1, "unit": "minute" },
   "virtual_host": "qa.cenam.apigee.net",

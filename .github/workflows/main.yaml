@@ -45,4 +45,5 @@ jobs:
     secrets:
       GCP_CORE_INFRA_SA: ${{ secrets.GCP_CORE_INFRA_SA }}
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+      API_SECRET: ${{ secrets.API_SECRET }}
 
