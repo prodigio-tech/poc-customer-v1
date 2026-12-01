@@ -12,7 +12,7 @@ Pipeline: `.github/workflows/main.yaml`, que llama al workflow reutilizable
 | C5  | Promocion DEV->QA | `workflow_dispatch` con `promote_to: qa` (deploy) y aprobacion en el environment `qa` | Misma revision en QA + historial de aprobaciones |
 | C6  | Parametrizacion | `config/dev/config.json`, `config/qa/config.json` (apigee config) | Summary "Configuracion del ambiente" por ambiente |
 | C7  | Gestion proxy/policies/KVM/product | `apiproxy/` + `apigee-config-maven-plugin` (apigee config, apigee apps) | KVM `poc-customer-v1-config`, target server, `poc-product`, app por ambiente |
-| C8  | Secretos seguros | GitHub Secrets (`GCP_CORE_INFRA_SA`, `SONAR_TOKEN`), keys enmascaradas; gitleaks | Logs sin secretos en texto plano |
+| C8  | Secretos seguros | GitHub Secrets (`GCP_CORE_INFRA_SA`, `SONAR_TOKEN`, `API_SECRET` por environment) y Secret Manager (`api_secret` de DEV) -> KVM cifrada (apigee config); keys enmascaradas; gitleaks | Logs sin secretos en texto plano; summary con el origen de `api_secret` |
 | C9  | Trazabilidad | commit SHA -> run ID -> revision -> tag/release (deployment trace) | Artifact `apigee-trace` + release `vN.0.0` |
 | C10 | Rollback | `workflow_dispatch` con `rollback: true` y `rollback_environment` (rollback, integration test) | Summary "Rollback" + `x-api-revision` de la revision anterior |
 | C11 | Evidencias | Summaries y artifacts de cada run | Formulario diligenciado + logs |
