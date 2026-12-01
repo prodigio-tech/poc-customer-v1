@@ -43,27 +43,25 @@ El `api_secret` de DEV se lee de Secret Manager (`api_secret_ref: projects/<proy
 
 ## Comandos rapidos
 ```
-# Validar (lint + bundle)
-python scripts/validate.py
+# Validar: push a cualquier rama (lint, SAST, secretos, SonarQube, build)
+git push origin feature/<rama>
 
-# Desplegar a DEV
-python scripts/deploy.py dev
+# Desplegar a DEV + pruebas: merge a main
+gh pr merge <pr> --merge
 
-# Test de invocacion DEV
-python scripts/test_invoke.py dev
+# Promocion DEV -> QA (misma revision, requiere aprobacion del environment qa)
+gh workflow run main.yaml --ref main -f promote_to=qa
 
-# Promocion DEV -> QA (mismo SHA)
-python scripts/promote.py dev qa
-
-# Rollback a revision N-1
-python scripts/rollback.py dev
+# Rollback a la revision anterior (o -f rollback_revision=N)
+gh workflow run main.yaml --ref main -f rollback=true -f rollback_environment=qa
 ```
 
 ## Workflows GitHub Actions
-- `.github/workflows/01-lint-validate.yml`  - en push: lint + bundle validation
-- `.github/workflows/02-deploy-dev.yml`      - en merge a main: deploy DEV + test
-- `.github/workflows/03-promote-qa.yml`      - manual: promueve mismo SHA a QA + test
-- `.github/workflows/04-rollback.yml`        - manual: rollback a revision N-1
+`.github/workflows/main.yaml` llama al workflow reutilizable `prodigio-tech/ci-templates/.github/workflows/proxy-apigee-deploy.yml`:
+- push a cualquier rama: validacion (apigeelint, spectral, eslint, semgrep, gitleaks, SonarQube) y build, sin deploy
+- push a `main`: configuracion del ambiente (KVM, target server), deploy a DEV, product/app, pruebas, trazabilidad (tag y release), AAS y portal
+- manual con `promote_to: qa`: promueve la revision de DEV a QA y corre las pruebas
+- manual con `rollback: true`: vuelve a la revision anterior del ambiente indicado y corre las pruebas
 
 ## Versionado
 Cada deploy a DEV crea el tag `v<N>.0.0` y su GitHub Release, donde N es la revision que Apigee asigno al proxy (Apigee numera las revisiones 1, 2, 3...).
