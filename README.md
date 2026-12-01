@@ -30,14 +30,16 @@ El proveedor puede **extender** esta estructura pero no **simplificarla**.
 - `apigeecli` (o plugin maven apigee) disponibles en el runner
 
 ## Configurar secrets en GitHub
-```
-APIGEE_ORG          = tu-organizacion
-APIGEE_ENV_DEV      = dev
-APIGEE_ENV_QA       = qa
-APIGEE_SA           = <contenido JSON de la service account>
-APIKEY_DEV          = <apikey dev>
-APIKEY_QA           = <apikey qa>
-```
+| Nombre | Tipo | Nivel | Uso |
+|---|---|---|---|
+| `GCP_CORE_INFRA_SA` | secret | repositorio | JSON de la service account del pipeline (Apigee, Secret Manager) |
+| `SONAR_TOKEN` | secret | repositorio | Análisis de SonarQube |
+| `API_SECRET` | secret | environment `qa` | `api_secret` de la KVM de QA (`api_secret_ref: API_SECRET`) |
+| `APIGEE_ORGANIZATION`, `APIGEE_ENV_DEV`, `APIGEE_ENV_QA` | variable | repositorio | Org y ambientes de Apigee |
+| `API_HOST_DEV`, `API_HOST_QA` | variable | repositorio | Host del API para las pruebas |
+| `SONAR_HOST_URL`, `DEVELOPER_PORTAL_URL` | variable | repositorio | SonarQube y portal |
+
+El `api_secret` de DEV se lee de Secret Manager (`api_secret_ref: projects/<proyecto>/secrets/<nombre>`); la service account necesita `roles/secretmanager.secretAccessor` sobre ese secret. Las API keys de las pruebas no son secrets: el pipeline las lee de la app de CI de cada ambiente en Apigee.
 
 ## Comandos rapidos
 ```
