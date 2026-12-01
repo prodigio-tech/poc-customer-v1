@@ -6,7 +6,7 @@
   "target_url": "https://poc-customers-mock-dev-982194928152.southamerica-west1.run.app",
   "kvm": {
     "backend_url": "https://poc-customers-mock-dev-982194928152.southamerica-west1.run.app/poc-customers/v0",
-    "api_secret_ref": "vault:projects/poc/dev/secret"
+    "api_secret_ref": "projects/prodigio-poc-apigee-claro/secrets/API_KEY_SCRT_MGMT"
   },
   "quota": { "count": 100, "interval": 1, "unit": "minute" },
   "virtual_host": "dev.cenam.apigee.net",
